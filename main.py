@@ -1,10 +1,12 @@
 #####################################
 # import ground
-
+from rich.table import Table
+from rich.console import Console
 from database import *
 from datetime import date
 
 #####################################
+console = Console()
 
 
 def add_task():
@@ -27,11 +29,26 @@ def show_tasks():
     if not rows:
         print("No tasks found.")
         return
+    table = Table(title="Tasks")
+    table.add_column("ID")
+    table.add_column("Title")
+    table.add_column("Date")
+    table.add_column("Tags")
+    table.add_column("Completed")
     # print each task with its state
     for row in rows:
-        status = "✓" if row[4] else "✗"
+        task_id, title, date, tags, done = row
 
-        print(f"[{row[0]}] " f"{row[1]} " f"({row[2]}) " f"[{row[3]}] " f"{status}")
+        status = "✓" if done else "✗"
+
+        table.add_row(
+            str(task_id),
+            title,
+            date,
+            tags,
+            status,
+        )
+    console.print(table)
 
 
 def complete_task():
@@ -75,13 +92,7 @@ def search_by_tag():
     for row in rows:
         status = "✓" if row[4] else "✗"
 
-        print(
-            f"[{row[0]}] "
-            f"{row[1]} "
-            f"({row[2]}) "
-            f"[{row[3]}] "
-            f"{status}"
-        )
+        print(f"[{row[0]}] " f"{row[1]} " f"({row[2]}) " f"[{row[3]}] " f"{status}")
 
 
 def main():
